@@ -1,0 +1,369 @@
+UILD AN END-TO-END FULL STACK MVP – QUICKCUT (Salon Booking Platform)
+
+Act as a Senior Full Stack Engineer.
+
+Build a complete working MVP for a salon booking platform called QuickCut using:
+
+Next.js (App Router)
+
+TypeScript
+
+pnpm
+
+Supabase (Auth + Database + Realtime)
+
+Stripe (for payments – token + full payment option)
+
+This must be a complete end-to-end working app including authentication, booking flow, salon approval system, and payment integration.
+
+🧱 PROJECT GOAL
+
+Build a production-ready MVP where:
+
+Customers can search salons, book services, and pay token/full amount.
+
+Salon owners (barbers/shopkeepers) can register, list business, manage slots, and approve/reject bookings.
+
+Admin (us) receives all data in Supabase.
+
+Payment goes to company Stripe account.
+
+Proper login validation must be implemented (not just UI).
+
+🖥 CUSTOMER SIDE FLOW
+1️⃣ Landing Page
+Header
+
+Left: Logo text "QuickCut"
+
+Right: Login | List Your Business
+
+Hero Section
+
+Heading:
+
+Book local selfcare services
+
+Subtext:
+
+Discover top-rated salons, barbers, medspas
+
+Search Section
+
+Location search input (default value: "Indore")
+
+Date picker (calendar)
+
+Search button
+
+2️⃣ Search Results Page
+
+On search:
+
+Fetch salons from Supabase
+
+Show cards with:
+
+Image (random placeholder)
+
+Salon name
+
+Address
+
+Rating
+
+Note:
+For MVP, manually seed 10 salons into database.
+
+3️⃣ Salon Details Page
+
+When clicking a salon:
+
+Show category toggle:
+
+Men
+
+Women
+
+Services
+
+For Men:
+
+Haircut (30–45 min)
+
+Shaving (15 min)
+
+For Women:
+
+Haircut (45–60 min)
+
+Facial (60 min)
+
+Manicure (45 min)
+
+Pedicure (45–60 min)
+
+After selecting service → "Book Now"
+
+4️⃣ Professional Selection Page
+
+Show at least one professional
+
+Continue button
+
+5️⃣ Time Slot Page
+
+Display slots:
+9:00 AM – 11:00 PM
+30-minute intervals
+
+Only show available slots (check DB to prevent double booking).
+
+6️⃣ Login Enforcement
+
+If user is not logged in:
+Redirect to login/signup page.
+
+Use Supabase Auth with:
+
+Email/password
+
+Session validation
+
+Protected routes (middleware)
+
+User must be authenticated before booking.
+
+7️⃣ Booking + Payment Page
+
+Show:
+
+Service price example: ₹200
+
+Payment Options:
+
+Token Payment (20%)
+
+Full Payment (3–5% discount applied)
+
+Integrate Stripe checkout.
+
+After successful payment:
+
+Create booking record in database
+
+Booking status = "pending"
+
+Send booking request to salon owner
+
+💈 SALON OWNER FLOW
+1️⃣ List Your Business Button
+
+Flow:
+
+Login / Sign Up
+
+Create Business Account
+
+Enter Salon Name
+
+Select Categories:
+
+Haircut
+
+Shaving
+
+Nails
+
+Beauty
+
+Massage
+
+Account Type:
+
+Independent
+
+Team
+
+Set Location
+
+Confirmation message:
+
+Your business is setup on QUICKCUT
+
+All data must be stored in Supabase.
+
+2️⃣ Salon Dashboard
+
+Salon owner can:
+
+View incoming booking requests
+
+See slot time
+
+Accept or Reject booking
+
+If Accepted:
+→ Booking status = confirmed
+
+If Rejected:
+→ Refund token if paid
+
+Slot must become unavailable once accepted.
+
+🗄 DATABASE STRUCTURE (Supabase)
+
+Create tables:
+
+users
+
+id
+
+email
+
+role (customer / salon_owner)
+
+salons
+
+id
+
+owner_id
+
+name
+
+address
+
+category
+
+rating
+
+image_url
+
+services
+
+id
+
+salon_id
+
+name
+
+duration
+
+price
+
+gender_type
+
+professionals
+
+id
+
+salon_id
+
+name
+
+bookings
+
+id
+
+user_id
+
+salon_id
+
+service_id
+
+professional_id
+
+date
+
+time
+
+status (pending / confirmed / rejected)
+
+payment_type (token / full)
+
+payment_status
+
+🔐 AUTH REQUIREMENTS
+
+Must include:
+
+Supabase auth
+
+Route protection
+
+Session validation
+
+Role-based access
+
+Owner dashboard access control
+
+No fake login. Must be fully functional.
+
+💳 PAYMENT LOGIC
+
+Use Stripe.
+
+If:
+Service price = ₹200
+
+Token:
+20% → ₹40
+
+Full payment:
+Apply 5% discount → ₹190
+
+Store payment intent ID in DB.
+
+Money goes to platform account.
+
+🧠 BUSINESS LOGIC REQUIREMENTS
+
+Prevent double booking
+
+Only approved bookings block slot
+
+Rejected booking frees slot
+
+Only logged-in users can book
+
+Only salon owners can accept bookings
+
+🎯 MVP REQUIREMENT
+
+Simple UI (no heavy design)
+
+Functional logic
+
+Real authentication
+
+Real DB connection
+
+Real booking workflow
+
+Real payment flow
+
+Seed 10 dummy salons
+
+📦 DELIVERABLE STRUCTURE
+
+Generate:
+
+Folder structure
+
+All pages
+
+API routes
+
+Supabase config
+
+Stripe integration
+
+Database schema SQL
+
+Middleware
+
+Example seed script
+
+Keep code simple, clean, and production-ready.
+
+Use meaningful file names.
