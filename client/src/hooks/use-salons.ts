@@ -71,3 +71,36 @@ export function useCreateSalon() {
     },
   });
 }
+
+export function useUpdateBookingStatus() {
+  const queryClient = useQueryClient();
+  const { toast } = useToast();
+
+  return useMutation({
+    mutationFn: async ({ id, status }: { id: number; status: "confirmed" | "rejected" }) => {
+      const url = buildUrl(api.bookings.updateStatus.path, { id });
+      const res = await fetch(url, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status }),
+        credentials: "include",
+      });
+
+      if (!res.ok) {
+        const error = await res.json();
+        throw new Error(error.message || "Failed to update booking status");
+      }
+      return api.bookings.updateStatus.responses[200].parse(await res.json());
+    },
+    onSuccess: (_, variables) => {
+      // Invalidate both user and salon bookings to stay in sync
+      queryClient.invalidateQueries({ queryKey: [api.bookings.listUserBookings.path] });
+      // We might not have the salonId here easily, so invalidate all salon bookings
+      queryClient.invalidateQueries({ queryKey: ["/api/salons"] });
+      toast({ title: "Success", description: `Booking ${variables.status} successfully!` });
+    },
+    onError: (error) => {
+      toast({ title: "Error", description: error.message, variant: "destructive" });
+    },
+  });
+}
